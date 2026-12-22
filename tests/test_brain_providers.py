@@ -154,3 +154,17 @@ def test_chat_stream_keeps_reasoning_effort_for_nvidia(monkeypatch):
     assert chunks == ["ok"]
     assert final["content"] == "ok"
     assert seen["body"]["reasoning_effort"] == "none"
+
+
+def test_chat_stream_omits_temperature_for_openai(monkeypatch):
+    _direct_env(monkeypatch, "openai", "OPENAI_API_KEY")
+    seen = {}
+
+    def fake_stream(method, url, **kwargs):
+        seen["body"] = kwargs["json"]
+        return _StreamResp()
+
+    monkeypatch.setattr(b.httpx, "stream", fake_stream)
+    list(b._chat_stream([{"role": "user", "content": "hi"}], own_browser=False))
+    assert "temperature" not in seen["body"]
+    assert "reasoning_effort" not in seen["body"]
