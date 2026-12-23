@@ -2,11 +2,18 @@
 
 from __future__ import annotations
 
+import sys
 from pathlib import Path
 
 import pytest
 
 ultron_desktop = pytest.importorskip("ultron.ultron_desktop")
+
+
+@pytest.fixture(autouse=True)
+def _no_hud_browser(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Each test starts with no HUD browser of ours open (macOS, Linux track it)."""
+    monkeypatch.setattr(ultron_desktop, "_HUD_PROC", [])
 
 
 def test_ensure_services_starts_hud_with_python_module_not_ultron_exe(
@@ -35,7 +42,11 @@ def test_ensure_services_starts_hud_with_python_module_not_ultron_exe(
 
     assert len(calls) == 1
     cmd = calls[0]
-    expected_py = str(tmp_path / ".venv" / "Scripts" / "python.exe")
+    expected_py = (
+        str(tmp_path / ".venv" / "Scripts" / "python.exe")
+        if sys.platform == "win32"
+        else sys.executable
+    )
     assert cmd[:4] == [expected_py, "-m", "ultron.cli", "gui"]
     assert cmd[4:] == [
         "--no-browser",
