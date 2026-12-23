@@ -32,6 +32,11 @@ Up to 1.0.4 it also gained Pilot (taps, scrolls and types in your apps, and asks
 before it posts, sends, buys or deletes), instant commands that need no AI key,
 and weather, news, web search and memory without the PC.
 
+**"Hey Ultron" on Android** (10 or newer). Say the name and Ultron opens and listens,
+also when the app is closed or the screen is off. Off by default: Settings →
+**"Hey Ultron"** downloads a 5.3 MB voice model after you agree. The phone recognizes the
+name itself, nothing is recorded or sent, and a notification shows while it listens.
+
 **Phone pairing on the PC** (`src/ultron/phone_link.py`). Settings → Phone →
 **Pair my phone** makes a pairing key in `~/.openjarvis/phone.key`. Requests
 from off the PC are refused on every route unless they carry it, including ones
